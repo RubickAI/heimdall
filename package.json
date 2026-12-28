@@ -1,0 +1,29 @@
+{
+  "name": "heimdall-pr-reviewer",
+  "version": "2.1.0",
+  "private": true,
+  "description": "HEIMDALL \u2014 Bitbucket pull request reviewer, as an MCP stdio server and a standalone CLI.",
+  "license": "MIT",
+  "main": "index.js",
+  "bin": {
+    "heimdall": "./index.js",
+    "heimdall-mcp": "./mcp-server.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "mcp": "node mcp-server.mjs",
+    "review": "node index.js",
+    "register": "node register.mjs",
+    "check-env": "node -e \"const e=require('./env');const{resolveRepos}=require('./config');console.log('env:',e.envPath);console.log('repos:',resolveRepos().map(r=>r.key).join(', '))\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.106.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.1",
+    "zod": "^4.4.3"
+  }
+}

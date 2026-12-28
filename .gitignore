@@ -1,0 +1,15 @@
+node_modules/
+
+# Secrets — keep .env.example tracked
+.env
+.env.*
+!.env.example
+repos.json
+
+# Repo facts describe your production systems — keep them out of a public repo.
+facts/
+
+*.log
+.DS_Store
+.idea/
+.vscode/
